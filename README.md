@@ -23,6 +23,12 @@ A futuristic, highly animated Student Dashboard built as part of the Frontend In
 - **Suspense Boundaries**: Used `<Suspense>` natively in `page.tsx` to display an animated skeleton loading state while the database query resolves.
 - **Framer Motion for Performance**: Relying on `transform` and `opacity` exclusively for animations ensures that the browser uses the compositor thread, preventing repaints and layout shifts.
 
+## 🧠 Challenges Faced
+
+- **Framer Motion Literal Type Restrictions**: Framer Motion's transition options require literal string assertions (e.g., `type: "spring" as const`) rather than standard inferred `string` types. We solved this by strictly type-asserting our motion configuration objects to conform to Framer Motion's strict interface types.
+- **Next.js Hydration Mismatches in Responsive Elements**: Creating a sidebar navigation that switches layout based on the viewport (desktop collapsible vs. tablet icons-only vs. mobile bottom bar) can cause server/client render mismatches. We handled this by performing absolute layout adjustments via responsive CSS classes (`md:`, `lg:`) and restricting state-based viewport measurements strictly to client-side `useEffect` lifecycle triggers.
+- **GPU-Accelerated Zero Layout Shifts**: Smooth progress bars and charts can cause continuous layout shifts (CLS) if animating width or height dimensions. We completely resolved this by utilizing CSS scale transitions (`scaleX` and `scaleY`) combined with specific transform-origins, shifting the visual calculations entirely to the browser GPU compositor thread.
+
 ## 🛠️ Setup Instructions
 
 ### 1. Database Setup
